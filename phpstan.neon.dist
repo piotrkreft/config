@@ -6,3 +6,4 @@ parameters:
         - bin
     checkUninitializedProperties: false
     treatPhpDocTypesAsCertain: false
+    reportUnmatchedIgnoredErrors: false

@@ -131,7 +131,7 @@ class Environment implements EnvironmentInterface
      *
      * @return string[]
      */
-    private function validateMissing(array & $entries): array
+    private function validateMissing(array &$entries): array
     {
         if (!$missing = array_diff_key($this->requiredEntries, $entries)) {
             return [];

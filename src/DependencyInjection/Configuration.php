@@ -193,7 +193,7 @@ class Configuration implements ConfigurationInterface
     }
 
     /**
-     * @param string[]             $adapters
+     * @param string[] $adapters
      * @param string[]|string|null $resolveFrom
      *
      * @return array<string, string|null>
