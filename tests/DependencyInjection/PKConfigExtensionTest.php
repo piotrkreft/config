@@ -286,31 +286,6 @@ namespace PK\Tests\Config\DependencyInjection
             $this->assertFalse($container->hasAlias(LocalEnv::class));
         }
 
-        public function testShouldLoadAsStandalone(): void
-        {
-            // given
-            $container = new ContainerBuilder();
-
-            // when
-            $this->extension->load([$this->minimalConfiguration()], $container);
-
-            // then
-            $this->assertEquals('', $container->getParameter('pk.config.command.prefix'));
-        }
-
-        public function testShouldLoadAsBundle(): void
-        {
-            // given
-            $container = new ContainerBuilder();
-            $container->setParameter('kernel.bundles', [PKConfigBundle::class]);
-
-            // when
-            $this->extension->load([$this->minimalConfiguration()], $container);
-
-            // then
-            $this->assertEquals('pk:config:', $container->getParameter('pk.config.command.prefix'));
-        }
-
         /**
          * @return mixed[]
          */

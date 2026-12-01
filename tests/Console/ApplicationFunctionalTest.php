@@ -31,7 +31,7 @@ class ApplicationFunctionalTest extends TestCase
     {
         // when
         $exitCode = $this->tester->run([
-            'command' => 'validate',
+            'command' => 'pk:config:validate',
             $option => 'tests/Fixtures/Resources/config/config.yaml',
             'env' => 'dev',
         ]);
@@ -48,7 +48,7 @@ class ApplicationFunctionalTest extends TestCase
     {
         // when
         $exitCode = $this->tester->run([
-            'command' => 'display',
+            'command' => 'pk:config:display',
             $option => 'tests/Fixtures/Resources/config/config.yaml',
             'env' => 'dev',
         ]);

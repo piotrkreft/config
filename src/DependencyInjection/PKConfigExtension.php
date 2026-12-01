@@ -8,7 +8,6 @@ use Aws\Ssm\SsmClient;
 use PK\Config\Environment\EntryConfiguration;
 use PK\Config\Environment\Environment;
 use PK\Config\Exception\LogicException;
-use PK\Config\PKConfigBundle;
 use PK\Config\StorageAdapter\NameResolver;
 use Symfony\Component\Config\Definition\ConfigurationInterface;
 use Symfony\Component\Config\FileLocator;
@@ -29,24 +28,13 @@ class PKConfigExtension extends Extension
     {
         $loader = new YamlFileLoader($container, new FileLocator(dirname(__DIR__) . '/Resources/config'));
 
-        if ($this->isInstalledAsBundle($container)) {
-            $loader->load('services_bundle.yaml');
-        } else {
-            $loader->load('services.yaml');
-        }
+        $loader->load('services.yaml');
 
         /** @var ConfigurationInterface $configuration */
         $configuration = $this->getConfiguration($configs, $container);
         $config = $this->processConfiguration($configuration, $configs);
 
         $this->doLoad($config, $container, $loader);
-    }
-
-    private function isInstalledAsBundle(ContainerBuilder $container): bool
-    {
-        return $container->hasParameter('kernel.bundles')
-            /** @phpstan-ignore-next-line */
-            && in_array(PKConfigBundle::class, $container->getParameter('kernel.bundles'));
     }
 
     /**
