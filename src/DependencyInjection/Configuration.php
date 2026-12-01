@@ -198,7 +198,7 @@ class Configuration implements ConfigurationInterface
      *
      * @return array<string, string|null>
      */
-    private function normalizeResolveFrom(array $adapters, array|string|null $resolveFrom, string $path): array
+    private function normalizeResolveFrom(array $adapters, array|string |null $resolveFrom, string $path): array
     {
         if (null === $resolveFrom) {
             return [];
