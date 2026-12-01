@@ -40,6 +40,9 @@ class AwsSsm implements StorageAdapterInterface
         return $entries;
     }
 
+    /**
+     * @return Result<mixed>
+     */
     private function doFetch(?string $nextToken): Result
     {
         return $this->ssmClient->getParameters(

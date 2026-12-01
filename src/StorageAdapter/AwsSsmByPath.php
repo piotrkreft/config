@@ -53,6 +53,9 @@ class AwsSsmByPath implements StorageAdapterInterface
         return $entries;
     }
 
+    /**
+     * @return Result<mixed>
+     */
     private function doFetch(?string $nextToken, string $path): Result
     {
         return $this->ssmClient->getParametersByPath(
