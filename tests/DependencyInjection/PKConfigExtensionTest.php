@@ -22,7 +22,6 @@ namespace PK\Tests\Config\DependencyInjection
     use PK\Config\DependencyInjection\PKConfigExtension;
     use PK\Config\Environment\EntryConfiguration;
     use PK\Config\Exception\LogicException;
-    use PK\Config\PKConfigBundle;
     use PK\Config\StorageAdapter\LocalEnv;
     use PK\Config\StorageAdapter\NameResolver;
     use Symfony\Component\DependencyInjection\ContainerBuilder;
