@@ -1,3 +1,3 @@
 framework:
-    secret: ''
+    secret: '$secret'
     test: true

@@ -24,6 +24,7 @@ class Configuration implements ConfigurationInterface
                         return $this->mergeEntries($v);
                     })
                 ->end()
+                /** @phpstan-ignore-next-line */
                 ->children()
                     ->arrayNode('envs')
                         ->isRequired()
@@ -53,6 +54,7 @@ class Configuration implements ConfigurationInterface
                 ->end()
             ->end();
 
+        /** @phpstan-ignore-next-line */
         $this->addAdaptersSection($treeBuilder->getRootNode());
 
         return $treeBuilder;
@@ -76,6 +78,7 @@ class Configuration implements ConfigurationInterface
                                     return ['default' => $v];
                                 })
                             ->end()
+                            /** @phpstan-ignore-next-line */
                             ->arrayPrototype()
 
                             ->children()
@@ -126,6 +129,7 @@ class Configuration implements ConfigurationInterface
                     })
                     ->thenInvalid('Cannot set `required` as false and `default_value`.')
                 ->end()
+                /** @phpstan-ignore-next-line */
                 ->children()
                     ->booleanNode('required')
                         ->defaultTrue()
@@ -189,40 +193,33 @@ class Configuration implements ConfigurationInterface
     }
 
     /**
-     * @param string[]             $adapters
-     * @param string|string[]|null $resolveFrom
+     * @param string[] $adapters
+     * @param string[]|string|null $resolveFrom
      *
-     * @return string[]
+     * @return array<string, string|null>
      */
-    private function normalizeResolveFrom(array $adapters, $resolveFrom, string $path): array
+    private function normalizeResolveFrom(array $adapters, array|string |null $resolveFrom, string $path): array
     {
         if (null === $resolveFrom) {
             return [];
         }
-        if (!$doResolveFrom = $this->resolveFromAllName($resolveFrom)) {
-            foreach (array_keys($resolveFrom) as $adapterId) {
-                if (!in_array($adapterId, $adapters, true)) {
-                    throw new InvalidConfigurationException(
-                        "Invalid configuration for path '$path': '$adapterId' adapter not configured for environment."
-                    );
-                }
-            }
 
-            return $resolveFrom;
-        }
-
-        return array_fill_keys($adapters, $doResolveFrom);
-    }
-
-    /**
-     * @param string|string[] $resolveFrom
-     */
-    private function resolveFromAllName($resolveFrom): ?string
-    {
         if (is_string($resolveFrom)) {
-            return $resolveFrom;
+            return array_fill_keys($adapters, $resolveFrom);
         }
 
-        return $resolveFrom[self::ALL_MARKER] ?? null;
+        if ($doResolveFrom = $resolveFrom[self::ALL_MARKER] ?? null) {
+            return array_fill_keys($adapters, $doResolveFrom);
+        }
+
+        foreach (array_keys($resolveFrom) as $adapterId) {
+            if (!in_array($adapterId, $adapters, true)) {
+                throw new InvalidConfigurationException(
+                    "Invalid configuration for path '$path': '$adapterId' adapter not configured for environment."
+                );
+            }
+        }
+
+        return $resolveFrom;
     }
 }

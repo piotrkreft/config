@@ -22,7 +22,6 @@ namespace PK\Tests\Config\DependencyInjection
     use PK\Config\DependencyInjection\PKConfigExtension;
     use PK\Config\Environment\EntryConfiguration;
     use PK\Config\Exception\LogicException;
-    use PK\Config\PKConfigBundle;
     use PK\Config\StorageAdapter\LocalEnv;
     use PK\Config\StorageAdapter\NameResolver;
     use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -51,9 +50,6 @@ namespace PK\Tests\Config\DependencyInjection
             self::$mockClassExists = false;
         }
 
-        /**
-         * @SuppressWarnings(PHPMD.ExcessiveMethodLength)
-         */
         public function testShouldLoadConfiguration(): void
         {
             // given
@@ -287,31 +283,6 @@ namespace PK\Tests\Config\DependencyInjection
             // then
             $this->assertFalse($container->hasParameter('pk.config.aws.ssm_client.class'));
             $this->assertFalse($container->hasAlias(LocalEnv::class));
-        }
-
-        public function testShouldLoadAsStandalone(): void
-        {
-            // given
-            $container = new ContainerBuilder();
-
-            // when
-            $this->extension->load([$this->minimalConfiguration()], $container);
-
-            // then
-            $this->assertEquals('', $container->getParameter('pk.config.command.prefix'));
-        }
-
-        public function testShouldLoadAsBundle(): void
-        {
-            // given
-            $container = new ContainerBuilder();
-            $container->setParameter('kernel.bundles', [PKConfigBundle::class]);
-
-            // when
-            $this->extension->load([$this->minimalConfiguration()], $container);
-
-            // then
-            $this->assertEquals('pk:config:', $container->getParameter('pk.config.command.prefix'));
         }
 
         /**

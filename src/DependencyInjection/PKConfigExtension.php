@@ -8,8 +8,8 @@ use Aws\Ssm\SsmClient;
 use PK\Config\Environment\EntryConfiguration;
 use PK\Config\Environment\Environment;
 use PK\Config\Exception\LogicException;
-use PK\Config\PKConfigBundle;
 use PK\Config\StorageAdapter\NameResolver;
+use Symfony\Component\Config\Definition\ConfigurationInterface;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Definition;
@@ -21,27 +21,20 @@ class PKConfigExtension extends Extension
 {
     /**
      * {@inheritdoc}
+     *
+     * @param mixed[] $configs
      */
     public function load(array $configs, ContainerBuilder $container): void
     {
         $loader = new YamlFileLoader($container, new FileLocator(dirname(__DIR__) . '/Resources/config'));
 
-        if ($this->isInstalledAsBundle($container)) {
-            $loader->load('services_bundle.yaml');
-        } else {
-            $loader->load('services.yaml');
-        }
+        $loader->load('services.yaml');
 
+        /** @var ConfigurationInterface $configuration */
         $configuration = $this->getConfiguration($configs, $container);
         $config = $this->processConfiguration($configuration, $configs);
 
         $this->doLoad($config, $container, $loader);
-    }
-
-    private function isInstalledAsBundle(ContainerBuilder $container): bool
-    {
-        return $container->hasParameter('kernel.bundles')
-            && in_array(PKConfigBundle::class, $container->getParameter('kernel.bundles'));
     }
 
     /**
@@ -62,7 +55,6 @@ class PKConfigExtension extends Extension
 
     /**
      * @param mixed[]  $config
-     * @param mixed[]  $globalEntries
      * @param string[] $adaptersMap
      */
     private function processEnvConfig(
@@ -121,7 +113,6 @@ class PKConfigExtension extends Extension
 
     /**
      * @param mixed[]  $entries
-     * @param string[] $adapters
      *
      * @return string[][]
      */

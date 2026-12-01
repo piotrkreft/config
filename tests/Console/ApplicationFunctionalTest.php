@@ -11,10 +11,7 @@ use Symfony\Component\Console\Tester\ApplicationTester;
 
 class ApplicationFunctionalTest extends TestCase
 {
-    /**
-     * @var ApplicationTester
-     */
-    private $tester;
+    private ApplicationTester $tester;
 
     protected function setUp(): void
     {
@@ -34,7 +31,7 @@ class ApplicationFunctionalTest extends TestCase
     {
         // when
         $exitCode = $this->tester->run([
-            'command' => 'validate',
+            'command' => 'pk:config:validate',
             $option => 'tests/Fixtures/Resources/config/config.yaml',
             'env' => 'dev',
         ]);
@@ -51,7 +48,7 @@ class ApplicationFunctionalTest extends TestCase
     {
         // when
         $exitCode = $this->tester->run([
-            'command' => 'display',
+            'command' => 'pk:config:display',
             $option => 'tests/Fixtures/Resources/config/config.yaml',
             'env' => 'dev',
         ]);

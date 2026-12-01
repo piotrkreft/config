@@ -1,6 +1,5 @@
 parameters:
     pk.config.class: PK\Config\Config
-    pk.config.command.prefix: ''
 
 services:
     PK\Config\ConfigInterface: '@pk.config'
@@ -15,10 +14,10 @@ services:
         class: PK\Config\Command\DisplayCommand
         arguments:
             $config: '@pk.config'
-        tags: [{name: 'console.command', command: '%pk.config.command.prefix%display'}]
+        tags: [{name: 'console.command', command: 'pk:config:display'}]
 
     pk.config.command.validate:
         class: PK\Config\Command\ValidateCommand
         arguments:
             $config: '@pk.config'
-        tags: [{name: 'console.command', command: '%pk.config.command.prefix%validate'}]
+        tags: [{name: 'console.command', command: 'pk:config:validate'}]
